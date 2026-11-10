@@ -81,6 +81,7 @@
     # mac-app-util to make applications available via spotlight
     mac-app-util = {
       url = "github:hraban/mac-app-util";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Docker Homebrew Tap
