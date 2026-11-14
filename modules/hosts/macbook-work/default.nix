@@ -67,6 +67,7 @@
             "veracrypt"
             "vivaldi"
             "nickustinov/tap/itsypad"
+            "open-design"
           ];
         };
       }
