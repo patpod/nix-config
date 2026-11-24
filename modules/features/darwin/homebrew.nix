@@ -56,10 +56,17 @@
 
           inherit (cfg) user taps;
           trust.taps = lib.attrNames cfg.taps;
+
+          # nix-homebrew's zsh integration runs PATH-resolved `brew shellenv`,
+          # which resolves to /usr/local/bin/brew (the Intel prefix) and would
+          # export the wrong HOMEBREW_PREFIX. nix-darwin's integration uses the
+          # absolute ${homebrew.prefix}/bin/brew instead.
+          enableZshIntegration = false;
         };
 
         homebrew = {
           enable = true;
+          enableZshIntegration = true;
           onActivation = {
             cleanup = "zap";
             autoUpdate = true;
