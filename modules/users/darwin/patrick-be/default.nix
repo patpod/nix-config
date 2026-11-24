@@ -55,6 +55,7 @@
           python-dev.enable = true;
           java-dev.enable = true;
           agentic-coding.enable = true;
+          herdr.enable = true;
         };
 
         # Stylix's opencode target writes `programs.opencode.tui`, which

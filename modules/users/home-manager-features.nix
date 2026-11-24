@@ -18,6 +18,7 @@
       self.homeModules.java-dev
       self.homeModules.network-tools
       self.homeModules.agentic-coding
+      self.homeModules.herdr
     ];
   };
 }
