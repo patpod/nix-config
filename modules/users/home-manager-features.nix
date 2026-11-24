@@ -10,6 +10,7 @@
       self.homeModules.obsidian
       self.homeModules.nix-dev
       self.homeModules.containers
+      self.homeModules.kubernetes
       self.homeModules.devtools
       self.homeModules.node-dev
       self.homeModules.markdown-dev

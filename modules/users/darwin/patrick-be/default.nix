@@ -48,6 +48,7 @@
           neovim.enable = true;
           nix-dev.enable = true;
           containers.enable = true;
+          kubernetes.enable = true;
           devtools.enable = true;
           node-dev.enable = true;
           markdown-dev.enable = true;
