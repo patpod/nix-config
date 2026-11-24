@@ -25,6 +25,8 @@
           taplo
           # Visual Studio Code
           vscode
+          # Dev Environment Management
+          mise
         ];
       };
     };
