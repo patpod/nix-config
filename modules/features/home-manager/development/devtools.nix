@@ -25,8 +25,8 @@
           taplo
           # Visual Studio Code
           vscode
-          # Dev Environment Management
-          mise
+          # Glow markdown viewer
+          glow
         ];
       };
     };
