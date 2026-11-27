@@ -50,6 +50,7 @@
           brews = [
             "azure-cli"
             "kubetail"
+            "mise"
             "opencode"
             "pulumi/tap/pulumi"
             "libpq"
