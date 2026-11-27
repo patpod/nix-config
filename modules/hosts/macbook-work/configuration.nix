@@ -24,5 +24,13 @@
 
     # The platform the configuration will be used on.
     nixpkgs.hostPlatform = "aarch64-darwin";
+
+    # `darwin-rebuild switch --flake .` without an explicit attribute resolves
+    # the host from `scutil --get LocalHostName`. macOS silently renames that
+    # to `LHQGQ5M2XX-2` when the name collides with another device on the
+    # network, which then fails with "does not provide attribute
+    # darwinConfigurations.LHQGQ5M2XX-2.system". Pin it so activation keeps
+    # the LocalHostName in sync with the flake attribute.
+    networking.localHostName = "LHQGQ5M2XX";
   };
 }
