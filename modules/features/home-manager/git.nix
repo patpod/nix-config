@@ -169,6 +169,8 @@
             gh-token
             # Git graph visualization
             serie
+            # Forgejo CLI
+            forgejo-cli
           ];
         }
       );
