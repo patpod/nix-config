@@ -192,7 +192,9 @@ No conventional test suite exists. Use targeted eval/build:
 - Gate optional config with `lib.mkIf cfg.enable`.
 - Preserve `system.stateVersion` and `home.stateVersion` pins.
 - Never commit plaintext secrets. Secrets are sops-encrypted
-  (`.sops.yaml`, `modules/hosts/hex/secrets.yaml`).
+  (`.sops.yaml`, `modules/hosts/hex/secrets.yaml`, `modules/users/secrets/*.yaml`).
+  Home Manager modules get the age key from `config.sops.age.keyFile`
+  (`homeModules.sops`); don't hardcode its path.
 
 ## Agent Working Rules
 

@@ -51,8 +51,10 @@ or keep it under `~/.config` and export the path explicitly:
 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
 ```
 
-The Home Manager GPG module always exports `SOPS_AGE_KEY_FILE` before calling
-sops, so activation works regardless of the platform default.
+The age key path is configured once in the shared Home Manager `sops` module
+(`modules/features/home-manager/sops.nix`, `sops.age.keyFile`). The GPG and SSH
+modules both pass it to sops explicitly, so activation works regardless of the
+platform default.
 
 ### Add a new GPG key
 
@@ -135,3 +137,45 @@ Settings → SSH and GPG keys).
   `modules/users/gpg-keys.nix` are real: `personal`
   (`patrick.podbregar@proton.me`) and `work`
   (`patrick.podbregar@bearingpoint.com`).
+
+## SSH keys
+
+SSH private keys are stored encrypted with sops in
+`modules/users/secrets/ssh.yaml`. sops-nix decrypts them on Home Manager
+activation and symlinks each one to `~/.ssh/id_<name>`. The plaintext lives
+only in a runtime directory.
+
+| What | Where |
+|---|---|
+| Key registry (name → public key, hosts), shared by all users | `modules/users/ssh-keys.nix` |
+| Encrypted private keys | `modules/users/secrets/ssh.yaml` |
+| SSH module (client config, key install) | `modules/features/home-manager/ssh.nix` |
+| Enable per user | `features.home.ssh.enable` in the user file |
+
+Every `hosts` entry of a key becomes a `Host` block with `IdentityFile` and
+`IdentitiesOnly yes`, so ssh offers only that key to those hosts.
+
+### Add a new SSH key
+
+1. Add the private key under a short name (for example `client-x`):
+
+   ```sh
+   sops modules/users/secrets/ssh.yaml
+   ```
+
+   ```yaml
+   client-x: |
+     -----BEGIN OPENSSH PRIVATE KEY-----
+     ...
+   ```
+
+2. Register it in `modules/users/ssh-keys.nix`:
+
+   ```nix
+   client-x = {
+     publicKey = "ssh-ed25519 AAAA... comment";
+     hosts = [ "git.client-x.com" ];
+   };
+   ```
+
+3. Rebuild, then check with `ssh -T git@git.client-x.com`.

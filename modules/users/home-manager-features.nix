@@ -4,8 +4,11 @@
       self.homeModules.shell
       self.homeModules.pdf
       self.homeModules.neovim
+      self.homeModules.sops
       self.homeModules.gpg
       self.homeModules.gpg-keys
+      self.homeModules.ssh
+      self.homeModules.ssh-keys
       self.homeModules.git
       self.homeModules.obsidian
       self.homeModules.nix-dev

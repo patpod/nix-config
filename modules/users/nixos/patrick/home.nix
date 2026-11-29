@@ -10,6 +10,7 @@ _: {
           enable = true;
           pinentryPackage = pkgs.pinentry-qt;
         };
+        ssh.enable = true;
         git = {
           enable = true;
           defaultIdentity = "personal";

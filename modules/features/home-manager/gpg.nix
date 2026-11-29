@@ -40,12 +40,6 @@ _: {
           '';
         };
 
-        ageKeyFile = lib.mkOption {
-          type = lib.types.str;
-          default = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
-          description = "age identity used to decrypt `secretKeysFile`.";
-        };
-
         keys = lib.mkOption {
           default = { };
           description = ''
@@ -74,10 +68,12 @@ _: {
         };
 
         # Decrypt the keys straight into gpg so they never touch the disk.
+        # This bypasses sops-nix on purpose (it would materialise the keys as
+        # files) but shares its age key from the `sops` home module.
         home.activation.importGpgKeys = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
           if [[ ! -v DRY_RUN ]]; then
             export GNUPGHOME=${lib.escapeShellArg config.programs.gpg.homedir}
-            export SOPS_AGE_KEY_FILE=${lib.escapeShellArg cfg.ageKeyFile}
+            export SOPS_AGE_KEY_FILE=${lib.escapeShellArg config.sops.age.keyFile}
             if [[ -f "$SOPS_AGE_KEY_FILE" ]]; then
               ${lib.concatStringsSep "\n" (lib.mapAttrsToList importKey cfg.keys)}
             else
