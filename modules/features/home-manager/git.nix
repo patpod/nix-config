@@ -164,6 +164,12 @@
             };
           };
 
+          # OAuth client IDs for `fj auth login` on instances fj has no
+          # built-in ID for. Public PKCE clients, so the IDs are not secret.
+          xdg.configFile."forgejo-cli/client_ids".text = ''
+            forgejo.bouncyhaus.com 3f747db8-d7e5-41dc-830a-15b7048e8e7a
+          '';
+
           home.packages = with pkgs; [
             github-cli
             gh-token
