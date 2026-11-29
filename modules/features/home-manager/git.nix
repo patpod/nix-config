@@ -156,6 +156,14 @@
             };
           };
 
+          programs.worktrunk = {
+            enable = true;
+            enableZshIntegration = true;
+            settings = {
+              worktree-path = "{{ repo_path }}/../.worktrees/{{ branch | sanitize }}";
+            };
+          };
+
           home.packages = with pkgs; [
             github-cli
             gh-token
