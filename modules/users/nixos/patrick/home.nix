@@ -40,6 +40,7 @@ _: {
         nix-dev.enable = true;
         containers.enable = true;
         devtools.enable = true;
+        node-dev.enable = true;
       };
 
       # These stylix targets emit deprecation warnings with the current inputs.
