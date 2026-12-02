@@ -16,7 +16,11 @@
 
       config = lib.mkIf cfg.enable {
         programs.rex.enable = true;
-        services.rex.enable = true;
+        services.rex = {
+          enable = true;
+          # Rex runs its own tailnet node (separate from the system tailscaled).
+          tailscale.enable = true;
+        };
       };
     };
 }
