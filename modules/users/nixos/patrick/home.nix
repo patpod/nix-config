@@ -36,6 +36,7 @@ _: {
         };
         network-tools.enable = true;
         herdr.enable = true;
+        rex.enable = true;
         agentic-coding.enable = true;
         obsidian.enable = true;
         nix-dev.enable = true;

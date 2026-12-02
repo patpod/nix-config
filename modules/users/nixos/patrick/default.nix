@@ -14,6 +14,8 @@
           "wheel"
         ];
         shell = pkgs.zsh;
+        # Keep the per-user Rex server running while logged out.
+        linger = true;
       };
 
       home-manager.users."${username}" = {

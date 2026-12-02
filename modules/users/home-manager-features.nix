@@ -22,6 +22,7 @@
       self.homeModules.network-tools
       self.homeModules.agentic-coding
       self.homeModules.herdr
+      self.homeModules.rex
     ];
   };
 }
