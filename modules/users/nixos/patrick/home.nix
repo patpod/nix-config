@@ -43,6 +43,7 @@ _: {
         containers.enable = true;
         devtools.enable = true;
         node-dev.enable = true;
+        api-testing.enable = true;
       };
 
       # These stylix targets emit deprecation warnings with the current inputs.

@@ -54,6 +54,7 @@
           markdown-dev.enable = true;
           python-dev.enable = true;
           java-dev.enable = true;
+          api-testing.enable = true;
           agentic-coding.enable = true;
           herdr.enable = true;
         };
