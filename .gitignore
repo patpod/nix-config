@@ -1,1 +1,5 @@
 **/.DS_Store
+
+# Agent Skills (the come from the lockfile)
+.agents/skills/
+.claude/skills/
