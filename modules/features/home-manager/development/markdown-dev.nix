@@ -21,6 +21,8 @@
           markdownlint-cli2
           # Language server for Markdown editing.
           marksman
+          # Glow markdown viewer
+          glow
         ];
       };
     };

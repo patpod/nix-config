@@ -25,8 +25,6 @@
           taplo
           # Visual Studio Code
           vscode
-          # Glow markdown viewer
-          glow
         ];
       };
     };
