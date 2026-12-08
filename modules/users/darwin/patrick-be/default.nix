@@ -59,7 +59,7 @@
           azure-dev.enable = true;
           iac.enable = true;
           agentic-coding.enable = true;
-          herdr.enable = true;
+          herdr.enable = false;
         };
 
         # Stylix's opencode target writes `programs.opencode.tui`, which
