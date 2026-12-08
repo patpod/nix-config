@@ -19,6 +19,9 @@
       self.homeModules.markdown-dev
       self.homeModules.python-dev
       self.homeModules.java-dev
+      self.homeModules.database-dev
+      self.homeModules.azure-dev
+      self.homeModules.iac
       self.homeModules.network-tools
       self.homeModules.agentic-coding
       self.homeModules.herdr

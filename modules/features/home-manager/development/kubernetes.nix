@@ -24,6 +24,8 @@
           kubectx
           # Terminal UI for browsing workloads and logs
           k9s
+          # Real-time log tailing across workloads
+          kubetail
           # Local clusters backed by containers
           kind
           # Manifest templating and overlays

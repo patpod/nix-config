@@ -102,12 +102,6 @@
       flake = false;
     };
 
-    # Pulumi Homebrew Tap
-    pulumi-tap = {
-      url = "github:pulumi/homebrew-tap";
-      flake = false;
-    };
-
     # Hunk Diff Tool
     hunk = {
       url = "github:modem-dev/hunk";
