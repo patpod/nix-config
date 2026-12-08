@@ -34,17 +34,21 @@
       self.darwinModules.localsend
       self.darwinModules.stylix
       self.darwinModules.desktop-utils
+      self.darwinModules.encryption
+      self.darwinModules.file-sync
+      self.darwinModules.docker
       {
         features.darwin.netscope.enable = true;
         features.darwin.localsend.enable = true;
         features.darwin.desktop-utils.enable = true;
+        features.darwin.encryption.enable = true;
+        features.darwin.file-sync.enable = true;
+        features.darwin.docker.enable = true;
 
         features.darwin.homebrew = {
           enable = true;
           user = "patrick.podbregar";
           taps = {
-            "docker/tap" = inputs.docker-tap;
-            "nickustinov/tap" = inputs.nickustinov-tap;
             "pulumi/tap" = inputs.pulumi-tap;
           };
           brews = [
@@ -54,21 +58,6 @@
             "opencode"
             "pulumi/tap/pulumi"
             "libpq"
-          ];
-          casks = [
-            "connectmenow"
-            "cryptomator"
-            "docker/tap/sbx"
-            "docker-desktop"
-            "kde-connect"
-            "macfuse"
-            "nextcloud"
-            "onedrive"
-            "proton-mail"
-            "veracrypt"
-            "vivaldi"
-            "nickustinov/tap/itsypad"
-            "open-design"
           ];
         };
       }
