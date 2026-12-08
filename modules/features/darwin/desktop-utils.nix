@@ -1,4 +1,5 @@
-_: {
+{ inputs, ... }:
+{
   flake.darwinModules.desktop-utils =
     {
       config,
@@ -15,9 +16,27 @@ _: {
       };
 
       config = lib.mkIf cfg.enable {
+        assertions = [
+          {
+            assertion = config.features.darwin.homebrew.enable;
+            message = "features.darwin.desktop-utils requires features.darwin.homebrew.enable";
+          }
+        ];
+
         environment.systemPackages = [
           pkgs.shottr
         ];
+
+        features.darwin.homebrew = {
+          taps."nickustinov/tap" = inputs.nickustinov-tap;
+          casks = [
+            "kde-connect"
+            "nickustinov/tap/itsypad"
+            "open-design"
+            "proton-mail"
+            "vivaldi"
+          ];
+        };
       };
     };
 }
