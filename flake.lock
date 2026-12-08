@@ -823,22 +823,6 @@
         "type": "github"
       }
     },
-    "pulumi-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796218157,
-        "narHash": "sha256-b7b8ytjcUlNOPBaORrad9x069h7DcqfMorB+QqyIb6Y=",
-        "owner": "pulumi",
-        "repo": "homebrew-tap",
-        "rev": "98cc1ffc8eb30b19fc2bfffdd7176c104638999e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pulumi",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -874,7 +858,6 @@
         "nixpkgs": "nixpkgs_5",
         "noctalia": "noctalia",
         "nvim-config": "nvim-config",
-        "pulumi-tap": "pulumi-tap",
         "rex": "rex",
         "sops-nix": "sops-nix",
         "stylix": "stylix",

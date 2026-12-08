@@ -48,17 +48,6 @@
         features.darwin.homebrew = {
           enable = true;
           user = "patrick.podbregar";
-          taps = {
-            "pulumi/tap" = inputs.pulumi-tap;
-          };
-          brews = [
-            "azure-cli"
-            "kubetail"
-            "mise"
-            "opencode"
-            "pulumi/tap/pulumi"
-            "libpq"
-          ];
         };
       }
     ];

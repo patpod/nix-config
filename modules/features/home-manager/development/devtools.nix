@@ -26,6 +26,9 @@
           # Visual Studio Code
           vscode
         ];
+
+        # Dev environment and tool version management
+        programs.mise.enable = true;
       };
     };
 }

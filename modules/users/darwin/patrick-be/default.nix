@@ -55,6 +55,9 @@
           python-dev.enable = true;
           java-dev.enable = true;
           api-testing.enable = true;
+          database-dev.enable = true;
+          azure-dev.enable = true;
+          iac.enable = true;
           agentic-coding.enable = true;
           herdr.enable = true;
         };

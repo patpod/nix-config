@@ -79,8 +79,6 @@ _: {
         python3
         # Rust toolchain installer
         rustup
-        # Dev Environment Management
-        mise
         # Signal messenger
         signal-desktop
         # rar archive support
