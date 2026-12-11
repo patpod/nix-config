@@ -25,7 +25,17 @@ _: {
           # Open Code Claude authentication helper
           opencode-claude-auth
           # Claude Code coding agent
-          claude-code
+          # shortcut: downloads.claude.ai returns 403 here; remove when the upstream URL is reachable.
+          (claude-code.overrideAttrs (old: {
+            src = pkgs.fetchurl {
+              url =
+                lib.replaceStrings
+                  [ "https://downloads.claude.ai" ]
+                  [ "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819" ]
+                  old.src.url;
+              sha256 = old.src.outputHash;
+            };
+          }))
         ];
 
         programs.opencode = {
